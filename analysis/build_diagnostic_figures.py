@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data"); DIAG = os.path.join(DATA, "diagnostics"); FIG = os.path.join(ROOT, "figures")
 RES = os.path.join(ROOT, "data", "v11")   # v1.1 comparison tables (from the Run 1 results/)
-PAL = ["#0072B2", "#009E73", "#E69F00", "#D55E00", "#CC79A7", "#56B4E9", "#7B5EA7"]; GREY = "#8C96A0"; INK, SUB = "#1F2933", "#5F6B76"
+PAL = ["#0072B2", "#009E73", "#E69F00", "#D55E00", "#CC79A7", "#56B4E9", "#7B5EA7"]; GREY = "#8C96A0"; C_NR, C_LG = "#9d5e91", "#679a79"; INK, SUB = "#1F2933", "#5F6B76"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": "#9AA5B1", "axes.linewidth": 0.8,
                      "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "text.color": INK,
                      "figure.facecolor": "white", "axes.facecolor": "white", "savefig.facecolor": "white", "svg.fonttype": "path"})
@@ -40,7 +40,7 @@ pd.DataFrame(rows).to_csv(os.path.join(DIAG, "singleton_rate_by_source.tsv"), se
 fig, axs = plt.subplots(1, 2, figsize=(9.4, 4.4), sharey=True); fig.subplots_adjust(top=0.78, bottom=0.14, left=0.08, right=0.98, wspace=0.12)
 for ax, (key, lab) in zip(axs, [("v2_rate", "v2"), ("v11_rate", "v1.1")]):
     x = np.arange(3); w = 0.36
-    for k, (s, c, nm) in enumerate([("LG", PAL[3], "Logan-centred"), ("NR", PAL[0], "nr-centred")]):
+    for k, (s, c, nm) in enumerate([("LG", C_LG, "Logan-centred"), ("NR", C_NR, "nr-centred")]):
         vals = [[r for r in rows if r["level"] == L and r["source"] == s][0][key] for L in LV]
         ax.bar(x + (k - 0.5) * w, vals, w, color=c, label=nm)
         for xi, v in zip(x + (k - 0.5) * w, vals): ax.text(xi, v + 1, f"{v:.1f}%", ha="center", fontsize=8.5)

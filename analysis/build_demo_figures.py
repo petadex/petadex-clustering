@@ -23,6 +23,7 @@ NAMES = {"abhydrolase": "α/β hydrolase", "betalactamase": "DD-peptidase/β-lac
          "gh-deacetylase": "GH deacetylase", "cytochromec-like": "Cytochrome c-like", "peroxidase": "Peroxidase"}
 PAL = ["#0072B2", "#009E73", "#E69F00", "#D55E00", "#CC79A7", "#56B4E9", "#7B5EA7"]   # colour-blind-safe (Okabe-Ito based)
 GREY = "#8C96A0"
+C_PL, C_NR, C_LG = "#5e689e", "#9d5e91", "#679a79"   # source colours: PAZy blue, nr plum, Logan green (paper figure 2)
 INK, SUB = "#1F2933", "#5F6B76"
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": "#9AA5B1", "axes.linewidth": 0.8,
@@ -61,7 +62,7 @@ def finish(fig, name, title, sub):
 
 # ---- 2. who owns each level ---------------------------------------------------------------------------------------
 fig, ax = plt.subplots(figsize=(7.8, 5.2)); fig.subplots_adjust(top=0.80, bottom=0.17, left=0.11, right=0.97)
-src = [("LG", "Logan", PAL[3]), ("NR", "nr", PAL[0]), ("PL", "PAZy", PAL[2])]
+src = [("LG", "Logan", C_LG), ("NR", "nr", C_NR), ("PL", "PAZy", C_PL)]
 for i, L in enumerate(LEVELS):
     t = tot(L, "clusters"); bottom = 0
     for k, lab, c in src:
@@ -70,8 +71,8 @@ for i, L in enumerate(LEVELS):
         if h > 4: ax.text(i, bottom + h / 2, f"{h:.1f}%", ha="center", va="center", color="white", fontsize=9.5, fontweight="bold")
         bottom += h
     # PAZy is < 0.2% at every level, too thin to see: mark the top of the bar and label it
-    ax.plot([i - 0.275, i + 0.275], [100, 100], color=PAL[2], lw=3, solid_capstyle="butt")
-    ax.text(i, 103, f"PAZy-centred: {tot(L, 'PL'):,} ({tot(L, 'PL') / t * 100:.2g}%)", ha="center", fontsize=8.6, color="#B45309")
+    ax.plot([i - 0.275, i + 0.275], [100, 100], color=C_PL, lw=3, solid_capstyle="butt")
+    ax.text(i, 103, f"PAZy-centred: {tot(L, 'PL'):,} ({tot(L, 'PL') / t * 100:.2g}%)", ha="center", fontsize=8.6, color=C_PL)
 ax.set_xticks(range(3)); ax.set_xticklabels([f"{LV_LABEL[L]}\n{tot(L, 'clusters'):,} centroids" for L in LEVELS], fontsize=9.5)
 ax.set_ylim(0, 110); ax.set_yticks(range(0, 101, 20)); ax.set_ylabel("Share of cluster centroids (%)")
 for s_ in ("top", "right"): ax.spines[s_].set_visible(False)
@@ -101,7 +102,7 @@ for s in ("top", "right"): ax.spines[s].set_visible(False)
 other_n = len(NAMES) - len(top)
 handles = [plt.Rectangle((0, 0), 1, 1, color=colour[d]) for d in top] + [plt.Rectangle((0, 0), 1, 1, color=GREY)]
 ax.legend(handles, [NAMES[d] for d in top] + [f"Other ({other_n} domains)"], frameon=False, loc="center left", bbox_to_anchor=(1.02, 0.5))
-finish(fig, "fig3_domain_composition", "CATH domain composition of the clusters",
+finish(fig, "fig4_domain_composition", "CATH domain composition of the clusters",
        "Share of clusters at each identity level; domains ordered by 90% cluster count")
 
 # ---- 5. singletons vs v1.1: share above the axis, count mirrored below ----------------------------------------------

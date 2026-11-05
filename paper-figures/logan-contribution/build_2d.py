@@ -4,7 +4,7 @@ Two 100% bars on one scale: where the Logan proteins go vs where the superfamili
 Most Logan proteins join a superfamily PAZy or nr already has, yet most superfamilies are Logan-only.
 
 Styled to sit next to 2b/2c: 89 mm wide, figure-2 palette (nr plum, Logan green, brown ink), Ubuntu Sans, editable text.
-Numbers are from petadex_clustering_experiment.ipynb (figure 1 table; source data/diagnostics/lineage_by_class.tsv).
+Numbers are from petadex_clustering_experiment.ipynb (figure 3 table; source data/diagnostics/lineage_by_class.tsv).
 Writes 2d.logan-contribution.svg (white), .transparent.svg and .png next to this script.
 """
 import os, re

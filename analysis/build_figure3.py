@@ -1,4 +1,4 @@
-"""Figure 1 (main): what Logan adds at the superfamily (30%) level. White background, PNG + SVG.
+"""Figure 3 (main): what Logan adds at the superfamily (30%) level. White background, PNG + SVG.
 A: superfamilies from PAZy + nr alone vs with Logan. Because PAZy and nr are clustered (steps 1-3, every level) before Logan is
    involved, PAZy + nr alone give exactly the PAZy- and nr-centred superfamilies; every Logan-centred superfamily is Logan-only.
 B: where the Logan cores end up: inside an existing PAZy- or nr-centred superfamily, or in a Logan-only superfamily.
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data"); FIG = os.path.join(ROOT, "figures")
-INK, SUB = "#1F2933", "#5F6B76"; C_KNOWN, C_LG, C_LG1 = "#0072B2", "#D55E00", "#F2B48C"
+INK, SUB = "#1F2933", "#5F6B76"; C_KNOWN, C_LG, C_LG1 = "#9d5e91", "#679a79", "#c1d6ca"   # nr plum, Logan green, light Logan (paper figure 2)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": "#9AA5B1", "axes.linewidth": 0.8, "text.color": INK,
                      "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "figure.facecolor": "white", "savefig.facecolor": "white",
                      "svg.fonttype": "path"})
@@ -25,7 +25,7 @@ lg_joined = LOGAN_CORES - lg_only_cores
 total = known + lg_multi + lg_single
 pd.DataFrame([{"superfamilies_pazy_nr": known, "logan_only_multi": lg_multi, "logan_only_single": lg_single, "superfamilies_total": total,
                "logan_cores": LOGAN_CORES, "logan_cores_in_existing": lg_joined, "logan_cores_in_logan_only": lg_only_cores}]
-             ).to_csv(os.path.join(DATA, "figure1_logan_adds.tsv"), sep="\t", index=False)
+             ).to_csv(os.path.join(DATA, "figure3_logan_adds.tsv"), sep="\t", index=False)
 
 fig = plt.figure(figsize=(10.4, 5.4))
 axA = fig.add_axes([0.08, 0.14, 0.36, 0.64]); axB = fig.add_axes([0.53, 0.40, 0.44, 0.20])
@@ -60,5 +60,5 @@ for sp in ("top", "right"): axA.spines[sp].set_visible(False)
 
 fig.text(0.02, 0.975, "What Logan adds to PETadex superfamilies", fontsize=13, fontweight="bold", va="top")
 fig.text(0.02, 0.935, "Superfamily = cluster at 30% identity. Logan-only: no PAZy or nr member under the clustering rule (≥30% identity, ≥90% coverage).", fontsize=8.8, color=SUB, va="top")
-for ext in ("png", "svg"): fig.savefig(os.path.join(FIG, f"fig1_logan_adds.{ext}"), dpi=300)
+for ext in ("png", "svg"): fig.savefig(os.path.join(FIG, f"fig3_logan_adds.{ext}"), dpi=300)
 print(dict(known=known, lg_multi=lg_multi, lg_single=lg_single, total=total, lg_joined=lg_joined, lg_only_cores=lg_only_cores, pj=round(pj, 1)))

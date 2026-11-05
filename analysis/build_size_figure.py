@@ -44,5 +44,5 @@ for ax, (L, title, xlab, c) in zip(axs, LEVELS):
     for sp in ("top", "right"): ax.spines[sp].set_visible(False)
 fig.text(0.02, 0.985, "Cluster size distribution", fontsize=13, fontweight="bold", va="top")
 fig.text(0.02, 0.962, "Size = direct members of a cluster; labels give the count and the share of that level's clusters", fontsize=9, color=SUB, va="top")
-for ext in ("png", "svg"): fig.savefig(os.path.join(FIG, f"fig4_cluster_size_distribution.{ext}"), dpi=300)
+for ext in ("png", "svg"): fig.savefig(os.path.join(FIG, f"fig1_cluster_size_distribution.{ext}"), dpi=300)
 print(T.round(2).to_string(index=False))

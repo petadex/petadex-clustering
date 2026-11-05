@@ -147,7 +147,7 @@ md("""
 Size is the number of direct members: cores at 90 %, 90 % centroids at 60 %, 60 % centroids at 30 %. Bins after the first are 2–9, then decades
 (10–99, 100–999, ...), so wider bins cover more sizes.
 """)
-code("show('fig4_cluster_size_distribution', 640)")
+code("show('fig1_cluster_size_distribution', 640)")
 code("""
 sz = pd.read_csv(os.path.join(DATA, 'diagnostics', 'cluster_size_binned.tsv'), sep='\\t')
 sz['level'] = sz['level'].map(LV)
@@ -166,13 +166,13 @@ display((src.div(src.sum(axis=1), axis=0) * 100).style.format('{:.3g}%'))
 """)
 code("show('fig2_source_of_centroids', 760)")
 md("""
-#### Figure 1: what Logan adds
+#### Figure 3: what Logan adds
 Because PAZy and nr are clustered before any Logan sequence is involved (at every level), clustering PAZy + nr alone gives exactly
 the PAZy- and nr-centred superfamilies. Every Logan-centred superfamily therefore contains only Logan sequences.
 """)
-code("show('fig1_logan_adds', 900)")
+code("show('fig3_logan_adds', 900)")
 code("""
-f1 = pd.read_csv(os.path.join(DATA, 'figure1_logan_adds.tsv'), sep='\\t').T.rename(columns={0: 'value'})
+f1 = pd.read_csv(os.path.join(DATA, 'figure3_logan_adds.tsv'), sep='\\t').T.rename(columns={0: 'value'})
 f1.index = ['superfamilies from PAZy + nr', 'Logan-only superfamilies, >1 family', 'Logan-only superfamilies, 1 family', 'superfamilies in total',
             'Logan cores', 'Logan cores in a PAZy or nr superfamily', 'Logan cores in Logan-only superfamilies']
 f1.style.format('{:,}')
@@ -194,7 +194,7 @@ share = (comp / comp.sum() * 100).sort_values('L90', ascending=False)
 share.columns = [LV[c] + ' share (%)' for c in share.columns]
 pd.concat([comp.loc[share.index].rename(columns=LV), share], axis=1).style.format({**{c: '{:,}' for c in LV.values()}, **{c: '{:.1f}' for c in share.columns}})
 """)
-code("show('fig3_domain_composition', 860)")
+code("show('fig4_domain_composition', 860)")
 md("""
 α/β hydrolases are about half of the clusters at every level, and most large domains lose share toward 30 %. The exception is
 **trypsin-like: 3.2 % of the 90 % clusters but 20.0 % of the 30 % superfamilies (13,186), second only to α/β hydrolases.** We

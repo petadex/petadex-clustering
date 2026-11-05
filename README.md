@@ -17,7 +17,7 @@ before quoting the numbers.
 | 60 % | 3,230,662 | |
 | 30 % (superfamilies) | 65,769 | |
 
-![Figure 1](figures/fig1_logan_adds.png)
+![Figure 3](figures/fig3_logan_adds.png)
 
 - **Valid hierarchy.** Every core is in exactly one cluster at every level, no protein is the centroid of more than one cluster,
   and each level nests exactly in the one above (all 15 domains).
@@ -59,7 +59,7 @@ diagnose/diag_clusters.sh; diagnose/diag_lineage.sh  # per-cluster properties, c
 diagnose/diag_fragmentation.sh; diagnose/diag_size_hist.sh
 ./uniqueness_check.sh                                # uniqueness and nesting, reports in data/uniqueness/
 python build_diagnostic_figures.py                   # first: also writes tables used below
-python build_figure1.py; python build_figureS1.py; python build_demo_figures.py
+python build_figure3.py; python build_figureS1.py; python build_demo_figures.py
 python build_method_figure.py; python build_size_figure.py; python build_fragmentation_figure.py
 python make_notebook.py && jupyter nbconvert --to notebook --execute --inplace ../petadex_clustering_experiment.ipynb
 ```

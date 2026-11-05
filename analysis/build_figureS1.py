@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data"); FIG = os.path.join(ROOT, "figures")
 INK, SUB = "#1F2933", "#5F6B76"
-SRC = [("LG", "Logan only", "#D55E00"), ("NR", "nr-centred", "#0072B2"), ("PL", "PAZy-centred", "#E69F00")]
+SRC = [("LG", "Logan only", "#679a79"), ("NR", "nr-centred", "#9d5e91"), ("PL", "PAZy-centred", "#5e689e")]   # paper figure 2 source colours
 LEVELS = [("L90", "90% identity"), ("L60", "60% identity"), ("L30", "30% identity")]
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": "#9AA5B1", "axes.linewidth": 0.8, "text.color": INK,
                      "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "figure.facecolor": "white", "savefig.facecolor": "white",
@@ -50,7 +50,7 @@ for j, (L, lab) in enumerate(LEVELS):
         # PAZy share is invisible on most bars: report it above the bar
         p = t.loc["PL", col]
         if p < 6:
-            ax.text(x, 101.5, f"PAZy\n{pct(p)}", ha="center", va="bottom", fontsize=7.4, color="#B45309")
+            ax.text(x, 101.5, f"PAZy\n{pct(p)}", ha="center", va="bottom", fontsize=7.4, color="#5e689e")
         ax.text(x, -3.5, what, ha="center", va="top", fontsize=8.8, color=SUB)
     tot_c = int(T[T.level == L].clusters.sum())
     ax.text(j * GAP, -11, f"{lab}", ha="center", va="top", fontsize=10, fontweight="bold")

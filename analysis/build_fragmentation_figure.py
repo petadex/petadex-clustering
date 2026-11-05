@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 D = os.path.join(ROOT, "data", "fragmentation"); DIAG = os.path.join(ROOT, "data", "diagnostics"); FIG = os.path.join(ROOT, "figures")
-C_NR, C_LG = "#0072B2", "#D55E00"; INK, SUB = "#1F2933", "#5F6B76"
+C_NR, C_LG = "#9d5e91", "#679a79"; INK, SUB = "#1F2933", "#5F6B76"   # nr plum, Logan green (paper figure 2)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": "#9AA5B1", "axes.linewidth": 0.8, "text.color": INK,
                      "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "figure.facecolor": "white", "savefig.facecolor": "white",
                      "svg.fonttype": "path"})

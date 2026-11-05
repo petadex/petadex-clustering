@@ -13,7 +13,7 @@ from matplotlib.patches import FancyBboxPatch, Ellipse
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data"); FIG = os.path.join(ROOT, "figures")
 INK = "#1F2933"; GREY = "#5F6B76"
-C_PL, C_NR, C_LG, C_OUT = "#E69F00", "#0072B2", "#D55E00", "#009E73"     # source colours as in fig 2
+C_PL, C_NR, C_LG, C_OUT = "#5e689e", "#9d5e91", "#679a79", "#cba945"     # source colours (paper figure 2); output = 2C mustard
 plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "path", "figure.facecolor": "white", "savefig.facecolor": "white"})
 
 S = pd.read_csv(os.path.join(DATA, "cluster_stats.tsv"), sep="\t"); S = S[S.level == "L90"]
