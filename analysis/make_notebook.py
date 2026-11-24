@@ -171,9 +171,13 @@ Because PAZy and nr are clustered before any Logan sequence is involved (at ever
 the PAZy- and nr-centred superfamilies. Every Logan-centred superfamily therefore contains only Logan sequences.
 """)
 code("show('fig3_logan_adds', 900)")
+md("""
+Draft: the same numbers with the Logan cores (left) linked to the superfamilies they end up in (right). Both bars are scaled to 100 %.
+""")
+code("show('fig3_logan_adds_linked', 620)")
 code("""
 f1 = pd.read_csv(os.path.join(DATA, 'figure3_logan_adds.tsv'), sep='\\t').T.rename(columns={0: 'value'})
-f1.index = ['superfamilies from PAZy + nr', 'Logan-only superfamilies, >1 family', 'Logan-only superfamilies, 1 family', 'superfamilies in total',
+f1.index = ['superfamilies from PAZy + nr', 'Logan-only superfamilies, >1 family', 'Logan-only superfamilies, family-singleton', 'superfamilies in total',
             'Logan cores', 'Logan cores in a PAZy or nr superfamily', 'Logan cores in Logan-only superfamilies']
 f1.style.format('{:,}')
 """)

@@ -36,7 +36,7 @@ before quoting the numbers.
 | Path | Content |
 |---|---|
 | `petadex_clustering_experiment.ipynb` | the narrative: input, method, validity, results, diagnostics |
-| `docs/` | `caveats.md` (open issues, comparability), `unid_pipeline_upstream.md` (what each pipeline step does, Run 2 deviations), `run_history.md` (earlier runs) |
+| `docs/` | `caveats.md` (open issues, comparability), `unid_pipeline_upstream.md` (what each pipeline step does, Run 2 deviations), `run_history.md` (earlier runs), `figure_changes.md` (figure and label changes, 2026-11-05) |
 | `pipeline/` | the Run 2 pipeline code: vendored `unid/` scripts (upstream commit in `unid/UPSTREAM_COMMIT`), per-level configs, drivers (`run_unit.sh`, `run_chain.sh`), the DIAMOND wrapper, and `ops/` (guards, notifier, pause/stop/resume) |
 | `analysis/` | statistics, diagnostics (`diagnose/`), the uniqueness/nesting check, figure builders (`build_*.py`), and `make_notebook.py` |
 | `figures/` | final figures, PNG + SVG |

@@ -60,25 +60,31 @@ def finish(fig, name, title, sub):
         fig.savefig(os.path.join(FIG, f"{name}.{ext}"), dpi=300)
     plt.close(fig)
 
-# ---- 2. who owns each level ---------------------------------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(7.8, 5.2)); fig.subplots_adjust(top=0.80, bottom=0.17, left=0.11, right=0.97)
+# ---- 2. who owns each level (first bar: the input cores themselves) ----------------------------------------------
+IN_SRC = {"PL": 486, "NR": 6_764_617, "LG": 291_922_243}                    # run2/input90/total.txt (as in fig0)
+assert sum(IN_SRC.values()) == tot("L90", "members")
+cols = [("Input", sum(IN_SRC.values()), IN_SRC, "cores")] + \
+       [(LV_LABEL[L], tot(L, "clusters"), {k: tot(L, k) for k in IN_SRC}, "centroids") for L in LEVELS]
+fig, ax = plt.subplots(figsize=(9.2, 5.2)); fig.subplots_adjust(top=0.80, bottom=0.17, left=0.09, right=0.98)
 src = [("LG", "Logan", C_LG), ("NR", "nr", C_NR), ("PL", "PAZy", C_PL)]
-for i, L in enumerate(LEVELS):
-    t = tot(L, "clusters"); bottom = 0
+for i, (lab_, t, cnt, unit) in enumerate(cols):
+    bottom = 0
     for k, lab, c in src:
-        h = tot(L, k) / t * 100
+        h = cnt[k] / t * 100
         ax.bar(i, h, bottom=bottom, width=0.55, color=c, label=lab if i == 0 else None, edgecolor="white", linewidth=0.8)
         if h > 4: ax.text(i, bottom + h / 2, f"{h:.1f}%", ha="center", va="center", color="white", fontsize=9.5, fontweight="bold")
+        elif k == "NR": ax.text(i + 0.3, bottom + h / 2, f"nr {h:.1f}%", ha="left", va="center", color=c, fontsize=9, fontweight="bold")
         bottom += h
-    # PAZy is < 0.2% at every level, too thin to see: mark the top of the bar and label it
+    # PAZy is < 0.2% everywhere, too thin to see: mark the top of the bar and label it
     ax.plot([i - 0.275, i + 0.275], [100, 100], color=C_PL, lw=3, solid_capstyle="butt")
-    ax.text(i, 103, f"PAZy-centred: {tot(L, 'PL'):,} ({tot(L, 'PL') / t * 100:.2g}%)", ha="center", fontsize=8.6, color=C_PL)
-ax.set_xticks(range(3)); ax.set_xticklabels([f"{LV_LABEL[L]}\n{tot(L, 'clusters'):,} centroids" for L in LEVELS], fontsize=9.5)
-ax.set_ylim(0, 110); ax.set_yticks(range(0, 101, 20)); ax.set_ylabel("Share of cluster centroids (%)")
+    ax.text(i, 103, f"PAZy{'' if unit == 'cores' else '-centred'}: {cnt['PL']:,} ({cnt['PL'] / t * 100:.2g}%)", ha="center", fontsize=8.6, color=C_PL)
+ax.axvline(0.5, ymax=0.83, color="#9AA5B1", lw=0.8, ls=(0, (4, 3)))       # input | cluster levels (stops below the nr label)
+ax.set_xticks(range(len(cols))); ax.set_xticklabels([f"{l}\n{t:,} {u}" for l, t, _, u in cols], fontsize=9.5)
+ax.set_ylim(0, 110); ax.set_yticks(range(0, 101, 20)); ax.set_ylabel("Share of input cores / cluster centroids (%)")
 for s_ in ("top", "right"): ax.spines[s_].set_visible(False)
 ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.16), ncol=3, fontsize=9.5)
-finish(fig, "fig2_source_of_centroids", "Where each level's centroids come from",
-       "Centroid source by sequence ID prefix; sources clustered in priority order PAZy → nr → Logan")
+finish(fig, "fig2_source_of_centroids", "Where the input cores and each level's centroids come from",
+       "Source by sequence ID prefix; sources clustered in priority order PAZy → nr → Logan")
 
 # ---- 3. domain composition ----------------------------------------------------------------------------------------
 order = sorted(NAMES, key=lambda d: -tot("L90", "clusters", [d]) if ("L90", d) in S else 0)

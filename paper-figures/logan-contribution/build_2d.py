@@ -26,7 +26,10 @@ assert LG_IN_KNOWN + LG_IN_NEW == LG_TOTAL
 INK, INK2 = "#5f3928", "#80543f"                      # brown text / secondary (2b "black substitute")
 NR, LOGAN, LOGAN_LT = "#9d5e91", "#679a79", "#c1d6ca"  # 2b nr plum, 2b Logan green, 2c light green fill
 FONT = "Ubuntu Sans"
-plt.rcParams.update({"font.family": ["Ubuntu Sans", "Helvetica", "Arial", "DejaVu Sans"], "font.size": 6.5,
+from matplotlib import font_manager
+for _p in ("/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf", "/usr/share/fonts/opentype/urw-base35/NimbusSans-Bold.otf"):
+    if os.path.exists(_p): font_manager.fontManager.addfont(_p)   # Helvetica clone on watson, used for the PNG when Ubuntu Sans is absent
+plt.rcParams.update({"font.family": ["Ubuntu Sans", "Helvetica", "Arial", "Nimbus Sans", "DejaVu Sans"], "font.size": 6.5,
                      "text.color": INK, "svg.fonttype": "none", "figure.facecolor": "white", "savefig.facecolor": "white"})
 MM = 1 / 25.4
 W, H = 89, 47                                          # mm
@@ -56,7 +59,7 @@ ax.text(1, 1, "D", ha="left", va="top", fontsize=20, color=INK)
 # key (colour = what kind of superfamily); spacing from measured text widths
 kx, ky = X0, 4.2
 rend = fig.canvas.get_renderer(); inv = ax.transData.inverted()
-for c, lab in [(NR, "PAZy or nr superfamily"), (LOGAN, "Logan-only superfamily")]:
+for c, lab in [(NR, "PAZy + NR superfamily"), (LOGAN, "Logan superfamily")]:
     ax.add_patch(Rectangle((kx, ky - 1.3), 2.6, 2.6, fc=c, ec="none"))
     t = ax.text(kx + 3.6, ky, lab, va="center", fontsize=6)
     bb = t.get_window_extent(rend).transformed(inv)
@@ -65,10 +68,10 @@ for c, lab in [(NR, "PAZy or nr superfamily"), (LOGAN, "Logan-only superfamily")
 # row 1: Logan proteins
 y1 = 13
 f_in = LG_IN_KNOWN / LG_TOTAL; f_new = LG_IN_NEW / LG_TOTAL
-row_label(y1, "Logan proteins", f"n = {LG_TOTAL / 1e6:.0f}M")
-bar(y1, [(f_in, NR, f"{LG_IN_KNOWN / 1e6:.1f}M · {f_in:.0%}\njoin a PAZy or nr superfamily", "white"),
-         (f_new, LOGAN, f"{f_new:.0%}", "white")])
-ax.text(X1, y1 - 1.0, f"{LG_IN_NEW / 1e6:.1f}M form Logan-only superfamilies", ha="right", va="bottom",
+row_label(y1, "Logan proteins", f"n = {LG_TOTAL / 1e6:.1f}M")
+bar(y1, [(f_in, NR, f"{LG_IN_KNOWN / 1e6:.1f}M · {f_in:.1%}\njoin a PAZy + NR superfamily", "white"),
+         (f_new, LOGAN, f"{f_new:.1%}", "white")])
+ax.text(X1, y1 - 1.0, f"{LG_IN_NEW / 1e6:.1f}M · {f_new:.1%} form/join Logan superfamilies", ha="right", va="bottom",
         fontsize=6, color=LOGAN, fontweight="bold")
 
 # row 2: superfamilies
@@ -76,15 +79,15 @@ y2 = 27
 fk, fm, fs = SF_KNOWN / SF_TOTAL, SF_LG_MULTI / SF_TOTAL, SF_LG_SINGLE / SF_TOTAL
 row_label(y2, "Superfamilies", f"n = {SF_TOTAL / 1e3:.1f}k")
 bar(y2, [(fk, NR, f"{SF_KNOWN / 1e3:.1f}k", "white"),
-         (fm, LOGAN, f"{SF_LG_MULTI / 1e3:.1f}k", "white"),
-         (fs, LOGAN_LT, f"{SF_LG_SINGLE / 1e3:.1f}k\none family", INK)])
+         (fm, LOGAN, f"{SF_LG_MULTI / 1e3:.1f}k\nmulti-family", "white"),
+         (fs, LOGAN_LT, f"{SF_LG_SINGLE / 1e3:.1f}k\nfamily-singleton", INK)])
 
 # bracket under the Logan-only superfamilies: what Logan adds
 yb = y2 + BH + 1.6
 bx0, bx1 = xs(fk) + 0.3, X1 - 0.3
 ax.plot([bx0, bx0, bx1, bx1], [yb - 0.9, yb, yb, yb - 0.9], color=LOGAN, lw=0.7, solid_capstyle="butt")
 ax.plot([(bx0 + bx1) / 2] * 2, [yb, yb + 0.9], color=LOGAN, lw=0.7)
-ax.text((bx0 + bx1) / 2, yb + 1.6, f"+{(SF_LG_MULTI + SF_LG_SINGLE) / 1e3:.1f}k from Logan  ({SF_TOTAL / SF_KNOWN:.1f}× PAZy + nr alone)",
+ax.text((bx0 + bx1) / 2, yb + 1.6, f"+{(SF_LG_MULTI + SF_LG_SINGLE) / 1e3:.1f}k from Logan  ({SF_TOTAL / SF_KNOWN:.1f}× PAZy + NR alone)",
         ha="center", va="top", fontsize=6.5, color=LOGAN, fontweight="bold")
 
 # shared percentage scale

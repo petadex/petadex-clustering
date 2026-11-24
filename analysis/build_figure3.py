@@ -1,5 +1,5 @@
 """Figure 3 (main): what Logan adds at the superfamily (30%) level. White background, PNG + SVG.
-A: superfamilies from PAZy + nr alone vs with Logan. Because PAZy and nr are clustered (steps 1-3, every level) before Logan is
+A: the superfamilies with Logan, split into the 8.1k PAZy + nr ones and the Logan-only ones. Because PAZy and nr are clustered (steps 1-3, every level) before Logan is
    involved, PAZy + nr alone give exactly the PAZy- and nr-centred superfamilies; every Logan-centred superfamily is Logan-only.
 B: where the Logan cores end up: inside an existing PAZy- or nr-centred superfamily, or in a Logan-only superfamily.
 Reads ../data/diagnostics/lineage_by_class.tsv (diag_lineage.sh)."""
@@ -28,22 +28,21 @@ pd.DataFrame([{"superfamilies_pazy_nr": known, "logan_only_multi": lg_multi, "lo
              ).to_csv(os.path.join(DATA, "figure3_logan_adds.tsv"), sep="\t", index=False)
 
 fig = plt.figure(figsize=(10.4, 5.4))
-axA = fig.add_axes([0.08, 0.14, 0.36, 0.64]); axB = fig.add_axes([0.53, 0.40, 0.44, 0.20])
+axA = fig.add_axes([0.08, 0.14, 0.30, 0.64]); axB = fig.add_axes([0.53, 0.40, 0.44, 0.20])
 
 # --- A ---------------------------------------------------------------------------------------------------------------
-axA.bar(0, known, 0.55, color=C_KNOWN)
-axA.bar(1, known, 0.55, color=C_KNOWN, label="PAZy or nr")
-axA.bar(1, lg_multi, 0.55, bottom=known, color=C_LG, label="Logan-only, >1 family")
-axA.bar(1, lg_single, 0.55, bottom=known + lg_multi, color=C_LG1, label="Logan-only, 1 family")
-axA.text(0, known + 1500, f"{known:,}", ha="center", va="bottom", fontsize=10, fontweight="bold")
-axA.text(1, total + 1500, f"{total:,}", ha="center", va="bottom", fontsize=10, fontweight="bold")
-for y0, h, n in [(known, lg_multi, lg_multi), (known + lg_multi, lg_single, lg_single)]:
-    axA.text(1, y0 + h / 2, f"{n:,}", ha="center", va="center", color="white" if n == lg_multi else INK, fontsize=9, fontweight="bold")
-axA.text(0.5, total * 0.62, f"+{lg_multi + lg_single:,}\n({total / known:.1f}×)", ha="center", va="center", fontsize=10, color=C_LG, fontweight="bold")
-axA.set_xticks([0, 1]); axA.set_xticklabels(["PAZy + nr", "PAZy + nr\n+ Logan"]); axA.set_xlim(-0.5, 1.5)
+axA.bar(0, known, 0.55, color=C_KNOWN, label="PAZy or nr")
+axA.bar(0, lg_multi, 0.55, bottom=known, color=C_LG, label="Logan Superfamily")
+axA.bar(0, lg_single, 0.55, bottom=known + lg_multi, color=C_LG1, label="Logan Superfamily-Singleton")
+axA.text(0, total + 1500, f"{total:,}", ha="center", va="bottom", fontsize=10, fontweight="bold")
+for y0, h, n, c in [(0, known, known, "white"), (known, lg_multi, lg_multi, "white"), (known + lg_multi, lg_single, lg_single, INK)]:
+    axA.text(0, y0 + h / 2, f"{n:,}", ha="center", va="center", color=c, fontsize=9, fontweight="bold")
+for y, lab, c in [(known / 2, f"{known / 1e3:.1f}k PAZy + NR\nsuperfamilies", C_KNOWN), (known + lg_multi / 2, "Logan\nSuperfamily", C_LG),
+                  (known + lg_multi + lg_single / 2, "Logan Superfamily-\nSingleton", "#7fa98d")]:
+    axA.text(0.34, y, lab, ha="left", va="center", fontsize=9, color=c, fontweight="bold")
+axA.set_xticks([0]); axA.set_xticklabels(["PAZy + nr\n+ Logan"]); axA.set_xlim(-0.45, 1.25)
 axA.set_ylim(0, total * 1.12); axA.set_ylabel("Superfamilies (30% identity)")
 axA.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v/1e3:g}k" if v else "0"))
-axA.legend(frameon=False, loc="upper left", fontsize=8.6)
 axA.set_title("A   Logan adds most of the superfamilies", loc="left", fontsize=11, fontweight="bold", pad=12)
 
 # --- B ---------------------------------------------------------------------------------------------------------------
