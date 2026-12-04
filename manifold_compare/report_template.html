@@ -1,0 +1,194 @@
+<title>PHATE vs UMAP on L30 Superfamilies</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Literata:opsz,wght@7..72,600&display=swap">
+<style>
+/* Layout: a single reading column (~68ch) with figures allowed to run wider; numbers set in mono. */
+:root {
+  --bg: #f6f7f9; --paper: #ffffff; --ink: #1d1f23; --ink2: #545a64; --rule: #dfe2e7;
+  --accent: #1f63b8; --accent-soft: #e6eefa; --warn-soft: #fbefe6; --warn: #a8441a;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15171b; --paper: #1d2026; --ink: #e8eaee; --ink2: #a3a9b4; --rule: #333843;
+  --accent: #7fb0f0; --accent-soft: #1d2a3d; --warn-soft: #3a2519; --warn: #f0a37a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15171b; --paper: #1d2026; --ink: #e8eaee; --ink2: #a3a9b4; --rule: #333843;
+  --accent: #7fb0f0; --accent-soft: #1d2a3d; --warn-soft: #3a2519; --warn: #f0a37a; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 70ch; }
+header { display: grid; gap: 10px; margin-bottom: 28px; }
+.eyebrow { font: 600 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); }
+h1 { font: 600 clamp(28px, 4.4vw, 42px)/1.15 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 600 24px/1.25 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 700 16px/1.35 var(--body); margin: 0; }
+p { margin: 0; }
+section { display: grid; gap: 14px; padding-block: 30px; border-top: 1px solid var(--rule); }
+.lede { font-size: 18px; color: var(--ink2); }
+.verdict { background: var(--accent-soft); border-radius: 6px; padding: 18px 20px; display: grid; gap: 8px; }
+.verdict strong { color: var(--ink); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.stat { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+.stat .n { font: 600 26px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 13.5px; color: var(--ink2); line-height: 1.4; }
+figure { margin: 0; display: grid; gap: 8px; }
+figure .img { background: #ffffff; border: 1px solid var(--rule); border-radius: 6px; padding: 10px; overflow-x: auto; }
+figure img { display: block; width: 100%; min-width: 640px; height: auto; }
+figcaption { font-size: 14px; color: var(--ink2); max-width: 90ch; }
+ul, ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+code, .m { font: 0.88em var(--mono); }
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; vertical-align: top; }
+thead th { font: 600 11.5px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--ink2); white-space: normal; min-width: 70px; }
+tbody th { text-align: left; font-weight: 400; }
+td { font-family: var(--mono); font-size: 12.5px; }
+.rng { display: block; font-size: 10.5px; color: var(--ink2); }
+tr.hl { background: var(--accent-soft); }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+.note { background: var(--warn-soft); border-radius: 6px; padding: 14px 18px; }
+.note h3 { color: var(--warn); margin-bottom: 4px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 28px; }
+.two > * { min-width: 0; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 14.5px; }
+dt { color: var(--ink2); } dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+@media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">PETadex · manifold method comparison · run 2026-11-07</div>
+  <h1>Does the UMAP atlas hide continuous structure?</h1>
+  <p class="lede col">Seven dimensionality-reduction methods were compared on the 65,769 Run 2 superfamily centroids (30 % identity, catalytic cores). Each map was scored against the embedding space it was drawn from, using criteria fixed before anything was run.</p>
+</header>
+
+<div class="verdict col">
+  <p><strong>Answer: no.</strong> Measured at the level of CATH folds, the input space is already almost entirely discrete. Only {{ce2}} % of nearest-neighbour edges in ESM-2 space join two different folds.</p>
+  <p>UMAP makes this slightly more discrete than it is: {{u_ce}} % cross-fold edges, a ratio of {{u_dr}}. PHATE goes the other way and blurs folds together (ratio {{p_dr}}), and it keeps local neighbourhoods less well than UMAP (trustworthiness {{p_t}} vs {{u_t}}). The pre-registered claim fails on both of its conditions.</p>
+</div>
+
+<section>
+  <div class="stats">
+    <div class="stat"><span class="n">{{ce2}} %</span><span class="l">of 15-NN edges in ESM-2 space join two different folds</span></div>
+    <div class="stat"><span class="n">×{{u_dr}}</span><span class="l">UMAP (atlas settings) discreteness ratio; 1 = same as the input space</span></div>
+    <div class="stat"><span class="n">×{{p_dr}}</span><span class="l">PHATE (default) discreteness ratio: folds blurred together</span></div>
+    <div class="stat"><span class="n">{{p_t}}</span><span class="l">PHATE trustworthiness at k 15, against {{u_t}} for UMAP</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Question and design</h2>
+  <div class="col" style="display:grid;gap:12px">
+    <p>A labmate suggested PHATE (Moon et al., <i>Nature Biotechnology</i> 2019) after a lab meeting. UMAP draws separate clusters whether or not the data has them, while PHATE is built to keep gradients and branches. Comparing the two therefore asks whether PETadex sequence space is a set of discrete families or a continuum.</p>
+    <p>Two different pictures prove nothing on their own, so the scoring was fixed in advance. The design was committed to the vault note <i>Manifold Method Comparison (PHATE vs UMAP)</i> (commit <span class="m">052ca42</span>, 17:18 EST). The first layout started at 17:22 EST.</p>
+    <ul>
+      <li><strong>Input.</strong> ESM-2 t30 150M mean-pooled core embeddings, 640-d. This is the model the live atlas uses. As a robustness check, ESM C 600M cores z-scored per dimension were run with each method's defaults.</li>
+      <li><strong>Methods.</strong> PCA, UMAP, densMAP, PHATE, t-SNE, PaCMAP and TriMap. Every non-deterministic setting was run with three seeds: 50 layouts in all.</li>
+      <li><strong>Q1 Fidelity.</strong> Trustworthiness, continuity and 15-NN recall test local structure. Spearman ρ of local radius tests density. Spearman ρ of 200,000 random pairwise distances and of the 105 fold-to-fold distances test global structure.</li>
+      <li><strong>Q2 Discreteness.</strong> The share of 15-NN edges that cross folds, on the map divided by the same share in the input space. Below 1, the map exaggerates the gaps between folds; above 1, it blurs them.</li>
+      <li><strong>Decision rule.</strong> “UMAP hides continuous structure” holds only if UMAP’s ratio is clearly below 1 <em>and</em> PHATE or PCA is clearly closer to 1 without clearly worse trustworthiness. “Clearly” means the gap is larger than both methods’ ranges across seeds.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>The maps</h2>
+  <figure>
+    <div class="img"><img src="fig/maps_esm2_defaults.png" alt="Seven 2-D layouts of 65,769 superfamily centroids from ESM-2 embeddings, coloured by CATH fold: PCA, UMAP, densMAP, PHATE, t-SNE, PaCMAP, TriMap."></div>
+    <figcaption><b>Figure 1.</b> Each method at its default settings on the same ESM-2 matrix (seed 42), coloured by CATH catalytic fold. The line under each title gives the mean over 3 seeds of trustworthiness, pairwise-distance ρ (global) and the discreteness ratio. PCA keeps the global distances best but overlaps the folds. PHATE draws branches and long arms, and places the smaller folds in a shared central mass.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Scores</h2>
+  <figure>
+    <div class="img"><img src="fig/metrics_dotplot.png" alt="Dot plot of eight metrics for eleven method settings, ESM-2 filled blue and ESM C z-scored hollow orange, with seed ranges."></div>
+    <figcaption><b>Figure 2.</b> All pre-registered metrics. A dot is the mean of 3 seeds and a line is the range across seeds; most ranges are smaller than the dot. The discreteness ratio uses a log axis with 1 dashed. Blue = ESM-2, the primary input. Hollow orange = ESM C z-scored, defaults only.</figcaption>
+  </figure>
+  <h3>ESM-2 cores (primary)</h3>
+  {{TABLE_ESM2}}
+  <p style="font-size:13.5px;color:var(--ink2)">Small figures under each value give the range across the 3 seeds. PCA is deterministic. The UMAP and PHATE defaults are highlighted.</p>
+</section>
+
+<section>
+  <h2>What the scores say</h2>
+  <div class="two">
+    <div style="display:grid;gap:10px">
+      <h3>Q2 · Discreteness: fold space is discrete, and UMAP sharpens it slightly</h3>
+      <p>In ESM-2 space, {{ce2}} % of 15-NN edges cross folds and {{br2}} % of centroids are "bridges": most of their 15 neighbours belong to another fold. UMAP's ratio of {{u_dr}} (seed range {{u_drr}}) is clearly below 1, so the atlas does make folds look a little more separate than they are. In absolute terms that is {{u_ce}} % against {{ce2}} % of edges. t-SNE behaves the same ({{t_dr}}).</p>
+      <p>PHATE ({{p_dr}}), densMAP ({{d_dr}}), PaCMAP and TriMap all move the ratio above 1, and PCA is at ×{{pca_dr}}. None of them is closer to the input space than UMAP. They err in the other direction, mixing folds that the embedding keeps apart.</p>
+    </div>
+    <div style="display:grid;gap:10px">
+      <h3>Q1 · Local fidelity: t-SNE and UMAP lead</h3>
+      <p>t-SNE has the highest trustworthiness ({{t_t}}) and 15-NN recall ({{t_rec}}, against {{u_rec}} for UMAP). UMAP comes next ({{u_t}}). PHATE is lower at every knn tried ({{p_t}} at knn 5), and the gaps are many times the seed ranges.</p>
+      <h3>Q1 · Global structure: only PCA keeps it</h3>
+      <p>For random pairwise distances, PCA scores ρ {{pca_pd}}. The six nonlinear methods sit between 0.39 and 0.49, with PHATE at {{p_pd}} and UMAP at {{u_pd}}; that gap is within seed noise. For fold-to-fold distances, PCA scores {{pca_fd}}, PaCMAP {{pm_fd}}, UMAP {{u_fd}} with a seed range of {{u_fdr}}, and PHATE {{p_fd}}. Where UMAP puts its islands relative to each other changes from seed to seed. PHATE does not recover the global arrangement of folds on this data either.</p>
+    </div>
+    <div style="display:grid;gap:10px">
+      <h3>Q1 · Density: densMAP does what it claims</h3>
+      <p>Local-radius ρ is {{d_den}} for densMAP against {{u_den}} for UMAP. If the atlas should show which superfamilies sit in crowded regions and which are isolated, densMAP is the method that does it. The cost is lower trustworthiness and blurred folds (ratio {{d_dr}}).</p>
+    </div>
+    <div style="display:grid;gap:10px">
+      <h3>Q3 · Labels</h3>
+      <p>2-D fold purity follows the discreteness ratio: UMAP and t-SNE are about 0.95, PHATE 0.86 and PCA 0.20. These numbers are reported for completeness. None of the conclusions above rests on them.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Where the bridges go</h2>
+  <figure>
+    <div class="img"><img src="fig/bridges_esm2.png" alt="Three maps (UMAP, PHATE, PCA) in grey with the 381 bridge centroids coloured by their own fold."></div>
+    <figcaption><b>Figure 3.</b> The 381 bridge centroids, coloured by their own fold. For each bridge, compare the fold most common among its 15 neighbours in the input space with the fold most common among its 15 neighbours on the map. The two agree for 74.5 % of bridges on UMAP, 72.7 % on t-SNE, 67.2 % on PHATE and 48.3 % on PCA (seed 42). So UMAP mostly places a bridge next to the fold it actually resembles, not inside its own fold's island. Bridges are shorter than average (median 205 aa vs 254 aa) and are concentrated in the small folds. D-ala-esterase is the extreme: 38 % of its 178 centroids are bridges, against under 1 % for the large folds.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Other settings</h2>
+  <figure>
+    <div class="img"><img src="fig/maps_esm2_other_settings.png" alt="UMAP nn 50, PHATE knn 15 and 30, and t-SNE perplexity 100 layouts of the same data."></div>
+    <figcaption><b>Figure 4.</b> The non-default settings in the grid. Raising PHATE's knn to 15 or 30 does not move it closer to the input space: its discreteness ratio stays at 2 or above, and its trustworthiness stays near 0.905. At knn 30 the ratio also becomes unstable across seeds. UMAP at nn 50 and t-SNE at perplexity 100 bring the ratio close to 1 at almost no cost in trustworthiness.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Robustness: ESM C, z-scored</h2>
+  <figure>
+    <div class="img"><img src="fig/maps_esmcz_defaults.png" alt="Seven layouts of the ESM C z-scored embeddings, coloured by CATH fold."></div>
+    <figcaption><b>Figure 5.</b> The same seven methods on ESM C 600M cores, z-scored per dimension. Folds are less separated in this space to begin with: {{ccz}} % of edges cross folds, against {{ce2}} % for ESM-2.</figcaption>
+  </figure>
+  {{TABLE_ESMCZ}}
+  <p class="col">The ranking holds. UMAP's ratio is {{zu_dr}} and PHATE's is {{zp_dr}}, and PHATE's trustworthiness ({{zp_t}}) is again below UMAP's ({{zu_t}}). One difference: fold-to-fold ρ is 0.48 to 0.63 for every method here (UMAP {{zu_fd}}), compared with near zero for most methods on ESM-2. The coarse arrangement of folds in ESM C space fits into two dimensions more easily.</p>
+</section>
+
+<section>
+  <h2>Limits</h2>
+  <div class="col note" style="display:grid;gap:8px">
+    <h3>What this does not test</h3>
+    <ul>
+      <li>Discreteness is measured only at the level of CATH folds. Gradients <em>within</em> a fold, such as thermophily or habitat, are not tested. The centroids have no per-centroid label that would allow it.</li>
+      <li>All fidelity metrics use Euclidean distance in the input embedding, the same metric the atlas UMAP uses. A different reference metric, such as cosine, could rank the methods differently.</li>
+      <li>Each method had a small grid: 1 to 3 settings and 3 seeds. A wider PHATE sweep (decay, t, more landmarks) was not run. Because the decision rule was fixed in advance, tuning after seeing results would not change the verdict.</li>
+      <li>Local metrics use 5,000 fixed query points ranked against all 65,769 points. My implementation of trustworthiness matched scikit-learn exactly on a 2,000-point test.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Methods and files</h2>
+  <dl>
+    <dt>Input</dt><dd>65,769 Run 2 L30 centroids (v260701 catalytic cores). ESM-2 t30 150M mean-pooled (640-d). ESM C 600M mean-pooled (1,152-d), z-scored per dimension.</dd>
+    <dt>Software</dt><dd>umap-learn 0.5.12 · phate 2.0.0 · openTSNE 1.0.4 · pacmap 0.9.1 · trimap 1.2.0 · scikit-learn 1.9.1 (conda env <span class="m">manifold</span>)</dd>
+    <dt>Seeds</dt><dd>42, 1, 2 (PCA deterministic). Local metrics: 5,000 query points, seed 0. Global: 200,000 random pairs, seed 0.</dd>
+    <dt>Code</dt><dd><span class="m">~/petadex-clustering/manifold_compare/</span>: <span class="m">prep.py</span>, <span class="m">embed.py</span>, <span class="m">metrics.py</span>, <span class="m">figures.py</span>, <span class="m">run_all.sh</span></dd>
+    <dt>Results</dt><dd><span class="m">results/metrics_runs.tsv</span> (one row per layout), <span class="m">results/input_space.tsv</span>, layouts in <span class="m">coords/</span></dd>
+    <dt>Design</dt><dd>Vault: <span class="m">PETadex/Projects/Manifold Method Comparison (PHATE vs UMAP).md</span>, commit <span class="m">052ca42</span></dd>
+    <dt>Wall time</dt><dd>About 15 minutes on watson: 6 minutes for the 50 layouts (24 in parallel), then the metrics.</dd>
+  </dl>
+</section>
+</div>
