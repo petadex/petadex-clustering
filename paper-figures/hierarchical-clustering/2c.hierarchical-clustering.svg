@@ -2,38 +2,18 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="88.975662mm"
-   height="99.303825mm"
-   viewBox="0 0 88.975662 99.303825"
+   width="134.2431mm"
+   height="72.6737mm"
+   viewBox="11.0928 20.0320 134.2431 72.6737"
    version="1.1"
    id="svg1"
    inkscape:version="1.4.2 (ebf0e940, 2025-05-08)"
-   sodipodi:docname="2c.hierarchical-clustering.transparent.svg"
+   sodipodi:docname="2c.hierarchical-clustering.sources.svg"
    xml:space="preserve"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
-     id="namedview1"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="mm"
-     inkscape:zoom="1.6035014"
-     inkscape:cx="151.23155"
-     inkscape:cy="187.4024"
-     inkscape:window-width="1920"
-     inkscape:window-height="1080"
-     inkscape:window-x="1710"
-     inkscape:window-y="0"
-     inkscape:window-maximized="0"
-     inkscape:current-layer="layer1"
-     showguides="true"
-     showgrid="false" /><defs
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
      id="defs1"><marker
        style="overflow:visible"
        id="Triangle-2-0-3-2-7"
@@ -98,7 +78,8 @@
          transform="scale(0.5)"
          style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
          d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135-5-7-1-0-6-0-2-5" /></marker></defs><rect id="white-background" x="0" y="0" width="88.975662" height="99.303825" style="fill:#ffffff;stroke:none" /><g
+         id="path135-5-7-1-0-6-0-2-5" /></marker></defs>
+<rect id="standalone-white-background" x="11.0928" y="20.0320" width="134.2431" height="72.6737" style="fill:#ffffff;stroke:none"/><g
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1"
@@ -189,7 +170,7 @@
          id="text10-0-2-0-2-6-6"><tspan
            sodipodi:role="line"
            id="tspan10-2-2-3-6-0-4"
-           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#9d5e91;fill-opacity:1;stroke:none;stroke-width:0.171855;stroke-opacity:1;text-anchor:middle;text-align:center"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#9d5e91;fill-opacity:1;stroke:none;stroke-width:0.171855;stroke-opacity:1;text-anchor:middle;text-align:center"
            x="39.745352"
            y="164.56282">fam</tspan></text><text
          xml:space="preserve"
@@ -199,7 +180,7 @@
          id="text10-0-2-6-9-5-2-3"><tspan
            sodipodi:role="line"
            id="tspan10-2-2-1-4-4-7-3"
-           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#ac493d;fill-opacity:1;stroke:none;stroke-width:0.171855;stroke-opacity:1;text-anchor:middle;text-align:center"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#ac493d;fill-opacity:1;stroke:none;stroke-width:0.171855;stroke-opacity:1;text-anchor:middle;text-align:center"
            x="39.745162"
            y="120.88856">pro</tspan></text><text
          xml:space="preserve"
@@ -209,7 +190,7 @@
          id="text10-0-2-6-93-6-3"><tspan
            sodipodi:role="line"
            id="tspan10-2-2-1-7-1-8"
-           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#679a79;fill-opacity:1;stroke:none;stroke-width:0.171855;stroke-opacity:1;text-anchor:middle;text-align:center"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#679a79;fill-opacity:1;stroke:none;stroke-width:0.171855;stroke-opacity:1;text-anchor:middle;text-align:center"
            x="39.745105"
            y="142.80519">enz</tspan></text><path
          style="fill:#353535;fill-opacity:1;stroke:#5f3928;stroke-width:0.543576;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle-2-0-3-2-7)"
@@ -222,7 +203,7 @@
          id="text10-0-2-04-2-0"><tspan
            sodipodi:role="line"
            id="tspan10-2-2-8-1-4"
-           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#cba945;fill-opacity:1;stroke:none;stroke-width:0.171855;stroke-opacity:1;text-anchor:middle;text-align:center"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#cba945;fill-opacity:1;stroke:none;stroke-width:0.171855;stroke-opacity:1;text-anchor:middle;text-align:center"
            x="39.745009"
            y="185.71054">sup</tspan></text><text
          xml:space="preserve"
@@ -232,7 +213,7 @@
          id="text10-0-7-5-8"><tspan
            sodipodi:role="line"
            id="tspan10-2-22-9-8"
-           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#5e689e;fill-opacity:1;stroke:none;stroke-width:0.171855;stroke-opacity:1;text-anchor:middle;text-align:center"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#5e689e;fill-opacity:1;stroke:none;stroke-width:0.171855;stroke-opacity:1;text-anchor:middle;text-align:center"
            x="39.770715"
            y="211.2338">dom</tspan></text><g
          id="g28-91"
@@ -651,7 +632,7 @@
            id="text10-0-8-7"><tspan
              sodipodi:role="line"
              id="tspan10-2-3-7"
-             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#5e689e;fill-opacity:1;stroke:none;stroke-width:0.120977;stroke-opacity:1;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#5e689e;fill-opacity:1;stroke:none;stroke-width:0.120977;stroke-opacity:1;text-anchor:middle;text-align:center"
              x="240.449359"
              y="-81.063965">Domain</tspan></text><text
            xml:space="preserve"
@@ -661,7 +642,7 @@
            id="text22-8-6"><tspan
              sodipodi:role="line"
              id="tspan22-3-4"
-             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans';fill:#5e689e;fill-opacity:1;stroke-width:0.457237;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial';fill:#5e689e;fill-opacity:1;stroke-width:0.457237;text-anchor:middle;text-align:center"
              x="240.277516"
              y="-78.678223">(distinct fold)</tspan></text><text
            xml:space="preserve"
@@ -671,7 +652,7 @@
            id="text42-8-3-3"><tspan
              sodipodi:role="line"
              id="tspan42-5-3-0"
-             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#5e689e;fill-opacity:1;stroke:none;stroke-width:0.457237;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#5e689e;fill-opacity:1;stroke:none;stroke-width:0.457237;text-anchor:middle;text-align:center"
              x="240.559606"
              y="-75.545341">n = 15</tspan></text></g><g
          id="g1817884-8-3"
@@ -684,7 +665,7 @@
            id="text10-0-2-047-0"><tspan
              sodipodi:role="line"
              id="tspan10-2-2-6-9"
-             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#cba945;fill-opacity:1;stroke:none;stroke-width:0.120977;stroke-opacity:1;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#cba945;fill-opacity:1;stroke:none;stroke-width:0.120977;stroke-opacity:1;text-anchor:middle;text-align:center"
              x="241.003491"
              y="-66.252457">Superfamily</tspan></text><text
            xml:space="preserve"
@@ -694,9 +675,9 @@
            id="text21-1-5-4-8-2"><tspan
              sodipodi:role="line"
              id="tspan21-5-9-8-9-5"
-             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans';fill:#cba945;fill-opacity:1;stroke:none;stroke-width:0.457237;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial';fill:#cba945;fill-opacity:1;stroke:none;stroke-width:0.457237;text-anchor:middle;text-align:center"
              x="240.478802"
-             y="-63.849575">(30pid cluster)</tspan></text><text
+             y="-63.849575">(30pid)</tspan></text><text
            xml:space="preserve"
            style="font-size:1.93563px;writing-mode:lr-tb;direction:ltr;fill:#cba945;fill-opacity:1;stroke:#0054d2;stroke-width:0.457237;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle;text-align:center"
            x="240.826135"
@@ -704,7 +685,7 @@
            id="text42-8-7-0-4"><tspan
              sodipodi:role="line"
              id="tspan42-5-9-6-0"
-             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#cba945;fill-opacity:1;stroke:none;stroke-width:0.457237;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#cba945;fill-opacity:1;stroke:none;stroke-width:0.457237;text-anchor:middle;text-align:center"
              x="240.826135"
              y="-60.303036">n = 65.8k</tspan></text></g><g
          id="g13-8-5"
@@ -717,7 +698,7 @@
            id="text10-0-2-0-7-9"><tspan
              sodipodi:role="line"
              id="tspan10-2-2-3-9-4"
-             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#9d5e91;fill-opacity:1;stroke:none;stroke-width:0.294799;stroke-opacity:1;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#9d5e91;fill-opacity:1;stroke:none;stroke-width:0.294799;stroke-opacity:1;text-anchor:middle;text-align:center"
              x="-48.635232"
              y="80.24205">Family</tspan></text><text
            xml:space="preserve"
@@ -727,9 +708,9 @@
            id="text21-1-5-0-6"><tspan
              sodipodi:role="line"
              id="tspan21-5-9-3-9"
-             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans';fill:#9d5e91;fill-opacity:1;stroke:none;stroke-width:1.1142;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial';fill:#9d5e91;fill-opacity:1;stroke:none;stroke-width:1.1142;text-anchor:middle;text-align:center"
              x="-48.494385"
-             y="85.493942">(60pid cluster)</tspan></text><text
+             y="85.493942">(60pid)</tspan></text><text
            xml:space="preserve"
            style="font-size:4.71679px;writing-mode:lr-tb;direction:ltr;fill:#9d5e91;fill-opacity:1;stroke:#0054d2;stroke-width:1.1142;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle;text-align:center"
            x="-47.855687"
@@ -737,7 +718,7 @@
            id="text42-8-7-4-3-2"><tspan
              sodipodi:role="line"
              id="tspan42-5-9-1-37-2"
-             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#9d5e91;fill-opacity:1;stroke:none;stroke-width:1.1142;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#9d5e91;fill-opacity:1;stroke:none;stroke-width:1.1142;text-anchor:middle;text-align:center"
              x="-47.855687"
              y="93.452232">n = 3.2M</tspan></text></g><g
          id="g12-3-4"
@@ -749,7 +730,7 @@
            id="text10-0-2-6-2-7"><tspan
              sodipodi:role="line"
              id="tspan10-2-2-1-6-7"
-             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#679a79;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#679a79;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1;text-anchor:middle;text-align:center"
              x="-50.553733"
              y="107.50074">Enzyme</tspan></text><text
            xml:space="preserve"
@@ -759,9 +740,9 @@
            id="text21-1-52-5"><tspan
              sodipodi:role="line"
              id="tspan21-5-6-4"
-             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans';fill:#679a79;fill-opacity:1;stroke:none;stroke-width:1;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial';fill:#679a79;fill-opacity:1;stroke:none;stroke-width:1;text-anchor:middle;text-align:center"
              x="-50.574533"
-             y="112.75622">(90pid cluster)</tspan></text><text
+             y="112.75622">(90pid)</tspan></text><text
            xml:space="preserve"
            style="font-size:4.23333px;writing-mode:lr-tb;direction:ltr;fill:#679a79;fill-opacity:1;stroke:#0054d2;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;text-anchor:middle;text-align:center"
            x="-50.502952"
@@ -769,7 +750,7 @@
            id="text42-8-7-4-8-5-8"><tspan
              sodipodi:role="line"
              id="tspan42-5-9-1-5-8-1"
-             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#679a79;fill-opacity:1;stroke:none;stroke-width:1;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#679a79;fill-opacity:1;stroke:none;stroke-width:1;text-anchor:middle;text-align:center"
              x="-50.502952"
              y="119.89829">n = 32.0M</tspan></text></g><g
          id="g11-7-2"
@@ -781,7 +762,7 @@
            y="170.19604"
            id="text10-0-2-6-9-9-8"><tspan
              sodipodi:role="line"
-             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#ac493d;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#ac493d;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1;text-anchor:middle;text-align:center"
              x="13.405595"
              y="170.19604"
              id="tspan8-6-9">Protein</tspan></text><text
@@ -791,7 +772,7 @@
            y="174.92889"
            id="text21-0-3"><tspan
              sodipodi:role="line"
-             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.80188px;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans';fill:#ac493d;fill-opacity:1;stroke:none;stroke-width:1;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.80188px;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial';fill:#ac493d;fill-opacity:1;stroke:none;stroke-width:1;text-anchor:middle;text-align:center"
              x="14.802916"
              y="174.92889"
              id="tspan846">(one complete catalytic</tspan></text><text
@@ -802,7 +783,7 @@
            id="text42-8-7-4-1-1-8"><tspan
              sodipodi:role="line"
              id="tspan42-5-9-1-3-0-0"
-             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans Bold';fill:#ac493d;fill-opacity:1;stroke:none;stroke-width:1;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial Bold';fill:#ac493d;fill-opacity:1;stroke:none;stroke-width:1;text-anchor:middle;text-align:center"
              x="12.319621"
              y="187.60393">n = 298.7M</tspan></text><text
            xml:space="preserve"
@@ -811,7 +792,7 @@
            y="179.17632"
            id="text21-0-3-1"><tspan
              sodipodi:role="line"
-             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.80188px;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans';fill:#ac493d;fill-opacity:1;stroke:none;stroke-width:1;text-anchor:middle;text-align:center"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.80188px;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial';fill:#ac493d;fill-opacity:1;stroke:none;stroke-width:1;text-anchor:middle;text-align:center"
              x="13.974398"
              y="179.17632"
              id="tspan846-2"> domain per protein)</tspan></text><text
@@ -821,7 +802,7 @@
            y="179.97261"
            id="text21-0-3-1-7"><tspan
              sodipodi:role="line"
-             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.80188px;font-family:'Ubuntu Sans';-inkscape-font-specification:'Ubuntu Sans';fill:#ac493d;fill-opacity:1;stroke:none;stroke-width:1"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.80188px;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial';fill:#ac493d;fill-opacity:1;stroke:none;stroke-width:1"
              x="19.000084"
              y="179.97261"
              id="tspan846-2-0" /></text></g><g
@@ -953,13 +934,36 @@
          id="path7-4-8-2-5-4-3-1" /><path
          style="fill:#353535;fill-opacity:1;stroke:#5f3928;stroke-width:0.543576;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle-2-0-3-8-6-0-2-7)"
          d="m 39.770657,191.16979 v 6.81426"
-         id="path7-4-8-2-5-4-4-0-0" /></g><text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.05556px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;direction:ltr;fill:#5f3928;fill-opacity:1;stroke:none;stroke-width:2;stroke-dasharray:none;stroke-opacity:1"
-       x="10.234978"
-       y="133.48372"
-       id="text3"><tspan
-         sodipodi:role="line"
-         id="tspan1"
-         x="10.234978"
-         y="133.48372">C</tspan></text></g></svg>
+         id="path7-4-8-2-5-4-4-0-0" /></g></g><g id="superfamily-bar">
+<path d="M 90.0 86.0 V 24.0" style="fill:none;stroke:#80543f;stroke-width:0.25;stroke-linecap:butt" />
+<path d="M 90.0 86.0 H 104.5" style="fill:none;stroke:#80543f;stroke-width:0.25;stroke-linecap:butt" />
+<path d="M 89.2 86.000 H 90.0" style="fill:none;stroke:#80543f;stroke-width:0.25;stroke-linecap:butt" />
+<text x="88.700" y="86.000" style="font-size:2.1px;font-family:Arial, Helvetica, sans-serif;font-weight:normal;fill:#80543f;text-anchor:end;dominant-baseline:central">0</text>
+<path d="M 89.2 68.571 H 90.0" style="fill:none;stroke:#80543f;stroke-width:0.25;stroke-linecap:butt" />
+<text x="88.700" y="68.571" style="font-size:2.1px;font-family:Arial, Helvetica, sans-serif;font-weight:normal;fill:#80543f;text-anchor:end;dominant-baseline:central">20k</text>
+<path d="M 89.2 51.143 H 90.0" style="fill:none;stroke:#80543f;stroke-width:0.25;stroke-linecap:butt" />
+<text x="88.700" y="51.143" style="font-size:2.1px;font-family:Arial, Helvetica, sans-serif;font-weight:normal;fill:#80543f;text-anchor:end;dominant-baseline:central">40k</text>
+<path d="M 89.2 33.714 H 90.0" style="fill:none;stroke:#80543f;stroke-width:0.25;stroke-linecap:butt" />
+<text x="88.700" y="33.714" style="font-size:2.1px;font-family:Arial, Helvetica, sans-serif;font-weight:normal;fill:#80543f;text-anchor:end;dominant-baseline:central">60k</text>
+<text x="82.400" y="53.700" transform="rotate(-90 82.4 53.700)" style="font-size:2.4px;font-family:Arial, Helvetica, sans-serif;font-weight:bold;fill:#5f3928;text-anchor:middle;dominant-baseline:central">Superfamilies</text>
+<rect x="81.400" y="63.500" width="2.0" height="2.0" style="fill:#e7d8aa;stroke:#cba945;stroke-width:0.35" />
+<rect id="sf-nr" x="92.500" y="78.970" width="12.0" height="6.964" style="fill:#9d5e91;stroke:#ffffff;stroke-width:0.25" />
+<text x="107.400" y="79.900" style="font-size:2.4px;font-family:Arial, Helvetica, sans-serif;font-weight:bold;fill:#9d5e91;text-anchor:start;dominant-baseline:central">7,991</text>
+<text x="107.400" y="82.900" style="font-size:2.4px;font-family:Arial, Helvetica, sans-serif;font-weight:bold;fill:#9d5e91;text-anchor:start;dominant-baseline:central">nr superfamilies</text>
+<rect id="sf-pazy" x="92.500" y="85.934" width="12.0" height="0.066" style="fill:#5e689e;stroke:#5e689e;stroke-width:0.2" />
+<path d="M 104.700 85.967 H 105.400 V 88.900 H 106.200" style="fill:none;stroke:#5e689e;stroke-width:0.25;stroke-linecap:butt" />
+<text x="107.400" y="87.700" style="font-size:2.4px;font-family:Arial, Helvetica, sans-serif;font-weight:bold;fill:#5e689e;text-anchor:start;dominant-baseline:central">76</text>
+<text x="107.400" y="90.700" style="font-size:2.4px;font-family:Arial, Helvetica, sans-serif;font-weight:bold;fill:#5e689e;text-anchor:start;dominant-baseline:central">PAZy superfamilies</text>
+<rect id="sf-logan-single" x="92.500" y="28.687" width="12.0" height="16.404" style="fill:#c1d6ca;stroke:#ffffff;stroke-width:0.25" />
+<rect id="sf-logan-multi" x="92.500" y="45.091" width="12.0" height="33.880" style="fill:#679a79;stroke:#ffffff;stroke-width:0.25" />
+<text x="107.400" y="50.829" style="font-size:2.4px;font-family:Arial, Helvetica, sans-serif;font-weight:bold;fill:#679a79;text-anchor:start;dominant-baseline:central">+57,702</text>
+<text x="107.400" y="53.829" style="font-size:2.4px;font-family:Arial, Helvetica, sans-serif;font-weight:bold;fill:#679a79;text-anchor:start;dominant-baseline:central">Logan-only superfamilies</text>
+<rect x="107.500" y="56.429" width="1.8" height="1.8" style="fill:#679a79;stroke:#679a79;stroke-width:0.2" />
+<text x="110.300" y="57.329" style="font-size:2.1px;font-family:Arial, Helvetica, sans-serif;font-weight:normal;fill:#679a79;text-anchor:start;dominant-baseline:central">38,878 multi-member</text>
+<rect x="107.500" y="59.429" width="1.8" height="1.8" style="fill:#c1d6ca;stroke:#679a79;stroke-width:0.2" />
+<text x="110.300" y="60.329" style="font-size:2.1px;font-family:Arial, Helvetica, sans-serif;font-weight:normal;fill:#679a79;text-anchor:start;dominant-baseline:central">18,824 singletons</text>
+<text x="98.500" y="26.887" style="font-size:2.4px;font-family:Arial, Helvetica, sans-serif;font-weight:bold;fill:#5f3928;text-anchor:middle;dominant-baseline:central">65,769</text>
+<path d="M 104.700 78.670 H 105.400 V 28.987 H 104.700" style="fill:none;stroke:#679a79;stroke-width:0.25;stroke-linecap:butt" />
+<path d="M 105.400 53.829 H 106.200" style="fill:none;stroke:#679a79;stroke-width:0.25;stroke-linecap:butt" />
+</g>
+</svg>
